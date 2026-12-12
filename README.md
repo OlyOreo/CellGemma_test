@@ -19,6 +19,24 @@ Use **Run all** for the GSE124703 development pilot in Drive with seed 42 and an
 
 Reports under `brain_reference/approach_a/diagnostics/` separate exploratory truncated rankings from completed outputs. The RMSE table compares no change with the K562 reference shift. The batch agreement and input sparsity tables help interpret these results. Existing notebook 02 runs and caches remain unchanged.
 
+## Controlled transfer checks
+
+[Open notebook 04 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/04_controlled_transfer.ipynb) · [View notebook 04](notebooks/04_controlled_transfer.ipynb)
+
+Use the saved notebook 02 development run (seed 42, 8,192-token cap). Notebook 04 checks the saved keys and uses one run for all comparisons. Choose a mode in section 1, then **Run all**. For the five-target GSE124703 pilot, leave the other settings unchanged.
+
+| Mode | Work performed | New generations |
+|---|---|---:|
+| `replay` (default) | Rebuild the signed hit matrices at 50 and 100 per direction, assess batch agreement and compare the K562 shift with no change | None |
+| `probe` | Repeat sampled seed 42 and greedy decoding, compare seed 43 and check 64-token prefixes under three generation budgets | Seven fresh calls on the first case |
+| `panel` | Compare seeds 42 and 43 with greedy decoding on each case at 10 and 25 ranks per direction | Three calls per case, up to 256 tokens each, with cache reuse |
+
+Use a BF16 GPU for probe and panel. The probe stops after at most 64 generated tokens per call even for the 8,192 and 11,520 budget settings. It tests reproducibility of the prefix only. An identical prefix gives no evidence about termination later in the sequence.
+
+The assignment test applies one target permutation to every batch. The tail fraction counts assignments that tie or exceed the correct total, including the original assignment. The reported range describes the shuffled scores. It cannot establish independent biological replication. A missing pair or too few signed entries leaves the comparison unscored. All prefix results are exploratory.
+
+Each run creates a timestamped report under `brain_reference/approach_a/controlled_transfer/`. The manifest, selected cases and CPU tables are saved before GPU work. GPU runs add individual call files with generated token IDs, stop reasons, settings and timing. A resumed panel can include several sessions. Clear **REUSE_PANEL** for a fresh panel. Existing notebook 02 and 03 results remain unchanged.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
