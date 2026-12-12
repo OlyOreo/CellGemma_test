@@ -37,6 +37,16 @@ The assignment test applies one target permutation to every batch. The tail frac
 
 Each run creates a timestamped report under `brain_reference/approach_a/controlled_transfer/`. The manifest, selected cases and CPU tables are saved before GPU work. GPU runs add individual call files with generated token IDs, stop reasons, settings and timing. A resumed panel can include several sessions. Clear **REUSE_PANEL** for a fresh panel. Existing notebook 02 and 03 results remain unchanged.
 
+## Supervised data audit
+
+[Open notebook 05 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/05_supervised_data_audit.ipynb) · [View notebook 05](notebooks/05_supervised_data_audit.ipynb)
+
+Use **Run all** on CPU with Drive enabled. The notebook inventories both public neuronal CRISPRi datasets from [scPerturb](https://zenodo.org/records/13350497) and checks coverage at multiple cell-count cutoffs. Review the [upstream processing notes](https://github.com/sanderlab/scPerturb/blob/b69f72a070a92bcbaf41e7f9897b11598109ab48/dataset_processing/notebooks/data_processing_JS.ipynb) before interpreting batch or sample IDs. A target observed in two batches is still one target. Shared control pools and unverified donor metadata limit claims about independence.
+
+The default plan keeps GSE152988 separate from GSE124703. Within the primary study, each target stays in one split across batches. Existing holdouts retain their partition. The five pilot targets, previous benchmark selections and any names in `EXTRA_SEEN` are excluded from validation and test. Previously seen holdouts go into quarantine. Review the history warnings before adopting any split.
+
+Each run saves tables and a manifest under `brain_reference/supervised/audits/`. Compare sections 3–5 before deciding whether the available targets support supervised evaluation. The audit uses CellGemma reference JSON files, leaves previous runs untouched and performs no model fitting or generation.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
