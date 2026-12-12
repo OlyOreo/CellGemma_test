@@ -11,6 +11,14 @@ Build a library of **baseline expression profiles** for adult human tissue, pren
 
 Start with the simulated CPU demo. Use **benchmark** for measured public neuronal CRISPRi studies or **atlas** for an unscored transfer check on a reviewed Stage 1 profile. Set `RUN_MODEL=True` on a BF16 GPU for real generation. The reference decoder comes from K562, so neural effect sizes remain experimental. Approach A leaves the model and decoder frozen.
 
+## Inspect saved runs
+
+[Open notebook 03 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/03_transfer_diagnostics.ipynb) · [View the notebook on GitHub](notebooks/03_transfer_diagnostics.ipynb)
+
+Use **Run all** for the GSE124703 development pilot in Drive with seed 42 and an 8,192-token limit. This CPU analysis inventories readable cache keys across retries and picks one run by coverage, then recency. It verifies the original study and reference inputs and checks the reconstructed prompt hashes before scoring. It may download public data and reference JSON files. No model weights are needed.
+
+Reports under `brain_reference/approach_a/diagnostics/` separate exploratory truncated rankings from completed outputs. The RMSE table compares no change with the K562 reference shift. The batch agreement and input sparsity tables help interpret these results. Existing notebook 02 runs and caches remain unchanged.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
