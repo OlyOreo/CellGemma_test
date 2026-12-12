@@ -1,0 +1,41 @@
+# Brain profile explorer for CellGemma
+
+Build a library of **baseline expression profiles** for adult human tissue, prenatal cortex and brain organoids. Inspect broad cell classes alongside narrower age, stage, sample and donor or iPSC-line groups. All groups are derived from the same source rows, so a broad group and its subgroups are correlated.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/01_brain_profiles.ipynb)
+[View the notebook on GitHub](notebooks/01_brain_profiles.ipynb) · [Methods and implementation plan](docs/stage1.md) · [Original inference demo](docs/notebooks/cellgemma-inference.ipynb)
+
+## Try the selector
+
+1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
+2. Choose a profile in section 4. For example, compare `SIM/organoid/neuron/all/all` with `SIM/organoid/neuron/age/D60`. Inspect the member weights before interpreting a group change.
+3. For a small real-data pilot, choose **GSE205642** or **GSE292169** and rerun from section 1. Keep the sample field blank for the two day-60 controls in the latter. Enter `all` for both ages. Enable Drive in section 1 if results should survive a runtime reset.
+4. Inspect the retained cells and tentative annotations in section 2. Section 3 pauses on public data until a review file is present or you explicitly opt into provisional labels. A review file can reuse the template's columns and cell IDs. Enter `unclassified` to explicitly exclude a suggested cell.
+5. Review the stability table and output directory in section 6. Keep the sample list, settings and metadata with exported profiles. Repeating a run in the same study and review mode updates its output files.
+
+## Reference inputs
+
+| Study | Measurement | Default subset | Metadata note |
+|---|---|---|---|
+| [GSE205642](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE205642) | Orbitofrontal cortex nuclei | Two control donors | Ages from GEO when present |
+| [GSE296731](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296731) | Anterior cingulate cortex nuclei | Ten neurotypical adult donors | [Author demographics](https://github.com/LieberInstitute/spatialdACC/blob/922537b6dce0951a27f70ea5fcf88f6fe48ff3a6/raw-data/sample_info/demographicInfo_Geo.csv) joined by donor ID |
+| [GSE292169](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE292169) | Cerebral organoid cells | Two unedited day-60 controls | Both come from 409-B2. Day 30 is optional |
+| [GSE253889](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE253889) | Forebrain organoid cells | Combined Parse matrix | Map time, protocol and sample using the cell metadata before grouping |
+| [GSE104276](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104276) | Developing prefrontal cortex cells | UMI counts | Review barcode workbook and supply sample and donor mapping |
+
+Raw files are cached with their source URL and local SHA-256 digest. The first download establishes a cache fingerprint. Public data adapters are experimental until their live downloads and field mappings have been checked. If a source does not resolve individual donors or samples, leave it out of donor-level comparisons.
+
+## Run locally
+
+Use a fresh Python 3.11 or 3.12 environment at the repository root.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+The notebook runs in Colab or a local Jupyter session launched at the repository root. The optional embedding uses a maximum of 15,000 filtered cells. Working memory is predominantly system RAM. Start with a single sample when resources are limited.
+
+## Scope
+
+Stage 1 describes public baseline transcriptomes. These aggregates are computational references, not immortalized cell lines. No perturbation effects, knockout outcomes, therapeutic benefit or clinical predictions have been established. No model checkpoint or decoder is required. Keep downloaded data, derived matrices, reviewed metadata and notebook outputs outside this public repository.
