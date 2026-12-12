@@ -47,6 +47,14 @@ The default plan keeps GSE152988 separate from GSE124703. Within the primary stu
 
 Each run saves tables and a manifest under `brain_reference/supervised/audits/`. Compare sections 3–5 before deciding whether the available targets support supervised evaluation. The audit uses CellGemma reference JSON files, leaves previous runs untouched and performs no model fitting or generation.
 
+## Supervised baselines on GSE152988
+
+[Open notebook 06 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/06_supervised_baselines.ipynb) · [View notebook 06](notebooks/06_supervised_baselines.ipynb) · [Methods and interpretation](docs/supervised-baselines.md)
+
+Run all on CPU with the Drive that contains the locked GSE152988 audit from notebook 05. The study choice changed after the coverage review. The earlier GSE124703 plan and the default notebook 05 settings do not match this benchmark. Notebook 06 checks the original split and fits three baselines on the 112 training targets. It scores only the 28 validation targets, with all four batches kept together per target. The 36 holdout targets and the external study remain unscored.
+
+Read the split-control, masked panel first. Positive `gain_mean` indicates lower error than the batch-specific training mean. Check the assignment test for evidence of target specificity. The text baseline uses public description words without loading CellGemma weights. Each run writes a new report in `brain_reference/supervised/baselines/`.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
