@@ -5,7 +5,13 @@ Build a library of **baseline expression profiles** for adult human tissue, pren
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/01_brain_profiles.ipynb)
 [View the notebook on GitHub](notebooks/01_brain_profiles.ipynb) · [Methods and implementation plan](docs/stage1.md) · [Original inference demo](docs/notebooks/cellgemma-inference.ipynb)
 
-## Try the selector
+## Approach A · Frozen CellGemma
+
+[Open the zero-shot notebook in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/02_zero_shot.ipynb) · [Review the benchmark design](docs/zero-shot.md)
+
+Start with the simulated CPU demo. Use **benchmark** for measured public neuronal CRISPRi studies or **atlas** for an unscored transfer check on a reviewed Stage 1 profile. Set `RUN_MODEL=True` on a BF16 GPU for real generation. The reference decoder comes from K562, so neural effect sizes remain experimental. Approach A leaves the model and decoder frozen.
+
+## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
 2. Choose a profile in section 4. For example, compare `SIM/organoid/neuron/all/all` with `SIM/organoid/neuron/age/D60`. Inspect the member weights before interpreting a group change.
@@ -38,4 +44,4 @@ The notebook runs in Colab or a local Jupyter session launched at the repository
 
 ## Scope
 
-Stage 1 describes public baseline transcriptomes. These aggregates are computational references, not immortalized cell lines. No perturbation effects, knockout outcomes, therapeutic benefit or clinical predictions have been established. No model checkpoint or decoder is required. Keep downloaded data, derived matrices, reviewed metadata and notebook outputs outside this public repository.
+Stage 1 describes public baseline transcriptomes. These aggregates are computational references, not immortalized cell lines. No perturbation effects, knockout outcomes, therapeutic benefit or clinical predictions have been established. The Stage 1 notebook runs without a model checkpoint or decoder. Keep downloaded data, derived matrices, reviewed metadata and notebook outputs outside this public repository.
