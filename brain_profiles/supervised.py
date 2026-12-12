@@ -67,7 +67,7 @@ class Inputs:
     descriptions: dict
 
 
-def aggregate(plan, counts, obs, symbols, ref, coding):
+def aggregate(plan, counts, obs, symbols, ref, coding, *, observe=None):
     """Filter by label before QC. Never aggregate a held-out treatment row."""
     train, valid = [sorted(plan.loc[plan.role == role, "target"].unique().tolist())
                     for role in ("train", "validation")]
@@ -104,6 +104,8 @@ def aggregate(plan, counts, obs, symbols, ref, coding):
         counts_for_batch = plan.loc[plan.batch == b, "controls"]
         if not counts_for_batch.eq(len(ctrl)).all() or len(ctrl) < 20:
             raise ValueError("Control count changed or insufficient for two control subsets")
+        if observe is not None:
+            observe(b, "CONTROL", x[ctrl])
         a, v = np.array_split(rng.permutation(ctrl), 2)
         sizes.append(dict(batch=b, all_controls=len(ctrl), train_controls=len(a),
                           validation_controls=len(v), reused_in_split=len(np.intersect1d(a, v))))
@@ -117,6 +119,8 @@ def aggregate(plan, counts, obs, symbols, ref, coding):
                 ids = rows[b, t]
                 if len(ids) != planned.at[(b, t), "treated"] or len(ids) < 10:
                     raise ValueError("Treated cell counts changed since audit")
+                if observe is not None and role == "validation":
+                    observe(b, t, x[ids])
                 items.append(pooled(ids))
             treated[role].append(np.stack(items))
     return Inputs(genes, train, valid,
@@ -125,7 +129,7 @@ def aggregate(plan, counts, obs, symbols, ref, coding):
                   pd.DataFrame(sizes), {t: ref.descriptions[t] for t in active})
 
 
-def load_inputs(root, state, plan):
+def load_inputs(root, state, plan, *, observe=None):
     cache = Path(root) / "supervised" / "cache"
     coding, hgnc = n.coding_genes(cache)
     if hgnc != state["hgnc_sha256"]:
@@ -134,7 +138,7 @@ def load_inputs(root, state, plan):
     x, obs, symbols, checksum = n.public_study(STUDY, cache)
     if checksum != state["studies"][STUDY]["checksum"]:
         raise ValueError("Study checksum differs from audit")
-    return aggregate(plan, x, obs, symbols, ref, coding)
+    return aggregate(plan, x, obs, symbols, ref, coding, observe=observe)
 
 
 def text_features(train, valid, descriptions):

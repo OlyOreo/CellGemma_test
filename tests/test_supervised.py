@@ -162,3 +162,94 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(set(pd.read_csv(dest/"validation_cases.csv").target),set(self.split["validation"]))
         self.assertTrue(all(s.digest(dest/(name+".csv"))==sha for name,sha in info["tables"].items()))
         self.assertTrue(all(path.read_bytes()==raw for path,raw in before.items()))
+
+    def test_reliability_permutations(self):
+        from brain_profiles import reliability as r
+        rng = np.random.default_rng(19)
+        a = rng.normal(size=(28,1100))
+        z = r.unit(r.centered(a))
+        z2 = r.unit(r.centered(a + rng.normal(size=(1,1100))))
+        np.testing.assert_allclose(z,z2,atol=1e-12)
+        m = z @ z2.T
+        self.assertEqual(r.summarize_grid(m)["top1"],1)
+        self.assertEqual(r.summarize_grid(np.ones((4,4)))["top1"],.25)
+        self.assertEqual(r.summarize_grid(np.roll(m,1,axis=1))["top1"],0)
+        edges = [(0,1),(0,2),(1,2)]
+        stats = r.permutation_test([m]*3,edges,999,99)
+        self.assertEqual(stats["p_mc"],.001)
+        self.assertEqual(r.permutation_test([np.ones_like(m)]*3,edges,999,99)["p_mc"],1)
+        with self.assertRaisesRegex(ValueError,"constant"):
+            r.unit(np.zeros((3,100)))
+
+    def test_reliability_controls(self):
+        from brain_profiles import reliability as r
+        samples = r.Samples(2)
+        for b in s.BATCHES:
+            samples(b,"CONTROL",sparse.eye(25,format="csr"))
+        a,b = samples.controls_for(42)
+        self.assertTrue(((a>0).sum(axis=1)==12).all())
+        self.assertTrue(((b>0).sum(axis=1)==12).all())
+        self.assertFalse(np.any((a>0)&(b>0)))
+        np.testing.assert_array_equal(samples.controls_for(42)[0],a)
+        samples("1","EXAMPLE",sparse.eye(13,format="csr"))
+        halves = samples.parts["1","EXAMPLE"]
+        self.assertTrue(((halves>0).sum(axis=-1)==6).all())
+        self.assertFalse((halves[:,0]*halves[:,1]).any())
+
+    def test_reliability_isolation(self):
+        from brain_profiles import reliability as r
+        _,plan = s.locked_plan(self.root)
+        samples = r.Samples(2)
+        data = s.aggregate(plan,*self.study()[:3],self.ref,set(self.genes),observe=samples)
+        self.assertEqual({t for _,t in samples.parts},set(self.split["validation"]))
+        keep = np.array([g not in data.train + data.validation for g in self.genes])
+        result = r.controls(data,samples,keep,4)["control_runs"]
+        disjoint = result[result["mode"]=="disjoint"]
+        reused = result[result["mode"]=="reused"]
+        np.testing.assert_allclose(disjoint.no_change,reused.no_change)
+        np.testing.assert_allclose(disjoint.observed_r,reused.observed_r)
+        self.assertLess(reused.train_mean.std(),1e-10)
+        self.assertLess(reused.text_ridge.std(),1e-10)
+        first = r.agreement(data,samples,keep,99)
+        data.treated["validation"][:,:,~keep] += 1234
+        second = r.agreement(data,samples,keep,99)
+        for name in first:
+            pd.testing.assert_frame_equal(first[name],second[name])
+
+    def test_reliability_notebook(self):
+        from brain_profiles import reliability as r
+        nb = json.loads(Path("notebooks/06b_measurement_reliability.ipynb").read_text(encoding="utf8"))
+        cells = ["".join(c["source"]) for c in nb["cells"] if c["cell_type"]=="code"]
+        for cell in cells:
+            compile(cell,"06b","exec")
+        cells[0] = cells[0].replace("from IPython.display import display","display = lambda *args:None")
+        cells[0] = cells[0].replace("DRIVE = True","DRIVE = False")
+        cells[0] = cells[0].replace('root06b = base06b / "brain_reference"', "root06b = test_root")
+        self.stack.enter_context(patch.dict(os.environ, MPLBACKEND="Agg", MPLCONFIGDIR=str(self.root/"plot")))
+        self.stack.enter_context(patch("matplotlib.pyplot.show"))
+        self.stack.enter_context(patch("subprocess.check_call"))
+        self.stack.enter_context(patch("importlib.metadata.version",return_value="test"))
+        self.stack.enter_context(patch.object(s.n,"coding_genes",return_value=(set(self.genes),"abc")))
+        self.stack.enter_context(patch.object(s.diagnostics,"reference",return_value=(self.ref,None)))
+        study = self.stack.enter_context(patch.object(s.n,"public_study",return_value=self.study()))
+        ns = {"test_root":self.root}
+        old = self.root/"supervised"/"baselines"/r.REFERENCE
+        with redirect_stdout(StringIO()):
+            s.run(self.root,old)
+            before = {p:p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+            study.reset_mock()
+            for cell in cells:
+                exec(cell,ns)
+        study.assert_called_once_with(s.STUDY,self.root/"supervised"/"cache")
+        dest = ns["dest06b"]
+        info = json.loads((dest/"manifest.json").read_text())
+        self.assertEqual(info["status"],"complete")
+        self.assertIn("Verified all six",info["reference_check"])
+        self.assertEqual(info["review_sha256"],s.digest(dest/"review.txt"))
+        self.assertTrue(all(path.read_bytes()==raw for path,raw in before.items()))
+        self.assertEqual(len(ns["tables06b"]["control_runs"]),64)
+        self.assertEqual(len(ns["pairs06b"]),22)
+        self.assertEqual(len(ns["ref06b"]),4)
+        (old/"summary.csv").write_text("altered")
+        with self.assertRaisesRegex(ValueError,"verification"):
+            r.verify_reference(self.root,ns["tables06b"]["replay"])

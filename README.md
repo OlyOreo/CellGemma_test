@@ -55,6 +55,14 @@ Run all on CPU with the Drive that contains the locked GSE152988 audit from note
 
 Read the split-control, masked panel first. Positive `gain_mean` indicates lower error than the batch-specific training mean. Check the assignment test for evidence of target specificity. The text baseline uses public description words without loading CellGemma weights. Each run writes a new report in `brain_reference/supervised/baselines/`.
 
+## Measurement reliability
+
+[Open notebook 06B in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/06b_measurement_reliability.ipynb) · [View notebook 06B](notebooks/06b_measurement_reliability.ipynb) · [Methods and interpretation](docs/reliability.md)
+
+Run all on CPU with the same Drive as notebook 06. The notebook reuses the locked GSE152988 audit and checks the original six masked RMSE values if that report is present. It compares equal-sized control groups, estimates agreement between halves of the same sample and checks whether repeated targets can be matched across batches. Read the `cross_centered` result first. The repeated-measurement comparison uses the same targets across batches and cannot measure prediction accuracy on unseen targets.
+
+The timestamped folder under `brain_reference/supervised/reliability/` contains a compact `review.txt` with the aggregate tables. No GPU, model weights or new generations are required.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
