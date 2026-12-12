@@ -63,6 +63,14 @@ Run all on CPU with the same Drive as notebook 06. The notebook reuses the locke
 
 The timestamped folder under `brain_reference/supervised/reliability/` contains a compact `review.txt` with the aggregate tables. No GPU, model weights or new generations are required.
 
+## Frozen CellGemma representations
+
+[Open notebook 07 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/07_frozen_representations.ipynb) · [View notebook 07](notebooks/07_frozen_representations.ipynb) · [Methods and interpretation](docs/frozen-probe.md)
+
+Use a fresh BF16 GPU runtime, preferably an A100, and the Drive with the locked GSE152988 audit. Run all. Notebook 07 compares a single frozen vector per description against the word-count model and the two simpler baselines from 06. It reuses the 112 training and 28 validation targets, disjoint controls and masked scoring panel. Only the regression coefficients are fitted. The other 36 primary targets and the external study remain unscored.
+
+Read the frozen row's `gain_text` first, then check its gains over the training mean and no change. Section 5 tests target matching. The compact report is `brain_reference/supervised/frozen_probe/<run>/review.txt`. Completed extraction batches are cached separately for resuming after a disconnect.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

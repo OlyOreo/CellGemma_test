@@ -233,7 +233,7 @@ def interval(gain, bootstrap):
     return float(gain.mean()), float(lo), float(hi)
 
 
-def score(data, draws=DRAWS):
+def score(data, draws=DRAWS, *, frozen_weights=None):
     if draws <= 0:
         raise ValueError("Positive number of draws required")
     x, v = text_features(data.train, data.validation, data.descriptions)
@@ -249,9 +249,19 @@ def score(data, draws=DRAWS):
                     excluded=int((~masked).sum()), alpha=ALPHA)
     summaries, rows, tests, agreement = [], [], [], []
     for mode, (train_ctrl, val_ctrl) in data.controls.items():
+        if frozen_weights is not None and mode != "split":
+            continue
         print("Evaluating validation targets with", mode, "controls", flush=True)
         models = predict(data.treated["train"] - train_ctrl, weights)
+        comparisons = [("no_change", "zero"), ("train_mean", "mean")]
+        if frozen_weights is not None:
+            if frozen_weights.shape != weights.shape or not np.isfinite(frozen_weights).all():
+                raise ValueError("Invalid frozen representation weights")
+            models["frozen_ridge"] = predict(data.treated["train"] - train_ctrl, frozen_weights)["text_ridge"]
+            comparisons.append(("text_ridge", "text"))
         for panel, keep in [("masked", masked), ("all", np.ones_like(masked))]:
+            if frozen_weights is not None and panel != "masked":
+                continue
             truth = (data.treated["validation"] - val_ctrl).astype(float)[..., keep]
             tag = dict(controls=mode, panel=panel)
             true_ranks = rankdata(truth, axis=-1)
@@ -268,7 +278,7 @@ def score(data, draws=DRAWS):
                 rho = corr(rankdata(z, axis=-1), true_ranks)
                 record = dict(**key, rmse=rmse.mean(), pearson=pd.Series(r.ravel()).mean(),
                               spearman=pd.Series(rho.ravel()).mean(), n_corr=int(np.isfinite(r).sum()))
-                for base, suffix in [("no_change", "zero"), ("train_mean", "mean")]:
+                for base, suffix in comparisons:
                     delta = (error[base] - rmse).mean(axis=1)
                     stats = interval(delta, bootstrap)
                     for prefix, value in zip(["gain_", "lo_", "hi_"], stats):
