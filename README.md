@@ -103,6 +103,12 @@ Run all on a fresh CPU runtime with the Drive from 05. The optional GEO source c
 
 Run all on CPU with the Drive from 05 and 10. Leave both file fields blank for the public-data audit. It checks the 2021 release against GEO count matrices and attempts to reconcile the published aggregate annotation counts. Cell-level assignment verification requires a separate source. No model is fitted or evaluated. The aggregate report is `brain_reference/supervised/provenance/<run>/review.txt`.
 
+## QC sensitivity in day-10 neurons
+
+[Open Notebook 12 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/12_qc_sensitivity.ipynb) · [Methods and local results](docs/qc-sensitivity.md)
+
+Use CPU with the cached GSE152988 file and the original Notebook 10 panel. Compare lane agreement before and after filtering and check the effect of removing the same number of cells at random within each group. No model weights or new holdout scores are needed.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
