@@ -85,6 +85,12 @@ Use a fresh CPU runtime with the same Drive as notebook 07 and run all. The defa
 
 Check the first contrast, the gain over no change and the target assignment results together. A zero target weight makes the model identical to the calibrated mean. The report is `brain_reference/supervised/calibration/<run>/review.txt`. No GPU, new CellGemma inference or holdout scoring is required.
 
+## External measurement check
+
+[Open notebook 09 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/09_independent_assessment.ipynb) · [View notebook 09](notebooks/09_independent_assessment.ipynb) · [Methods and interpretation](docs/independent-assessment.md)
+
+Run all on CPU with the Drive from notebook 05. This examines the 17 reserved external targets in GSE124703 for cross-batch repeatability. Treat those targets as reviewed afterward. GSE152988 contributes its 28 previously reviewed validation targets for comparison. The 36 primary holdout outcomes stay unscored. The aggregate report is `brain_reference/supervised/independent/<run>/review.txt`.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
