@@ -97,6 +97,12 @@ Run all on CPU with the Drive from notebook 05. This examines the 17 reserved ex
 
 Run all on a fresh CPU runtime with the Drive from 05. The optional GEO source check is on by default and caches about 301 MB. The notebook verifies the 09 aggregate results, compares fixed gene panels and aggregation methods, and measures sensitivity to omitting individual lanes and targets. Only the 112 training targets inform the gene rankings. The 36 primary holdout outcomes remain excluded. Read `review.txt` and `sensitivity.png` under `brain_reference/supervised/measurement_audit/<run>/`.
 
+## Annotation and provenance audit
+
+[Open notebook 11 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/11_annotation_provenance.ipynb) · [View notebook 11](notebooks/11_annotation_provenance.ipynb) · [Source evidence and replication candidates](docs/annotation-provenance.md)
+
+Run all on CPU with the Drive from 05 and 10. Leave both file fields blank for the public-data audit. It checks the 2021 release against GEO count matrices and attempts to reconcile the published aggregate annotation counts. Cell-level assignment verification requires a separate source. No model is fitted or evaluated. The aggregate report is `brain_reference/supervised/provenance/<run>/review.txt`.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
