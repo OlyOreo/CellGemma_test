@@ -91,6 +91,12 @@ Check the first contrast, the gain over no change and the target assignment resu
 
 Run all on CPU with the Drive from notebook 05. This examines the 17 reserved external targets in GSE124703 for cross-batch repeatability. Treat those targets as reviewed afterward. GSE152988 contributes its 28 previously reviewed validation targets for comparison. The 36 primary holdout outcomes stay unscored. The aggregate report is `brain_reference/supervised/independent/<run>/review.txt`.
 
+## Measurement and preprocessing audit
+
+[Open notebook 10 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/10_measurement_audit.ipynb) · [View notebook 10](notebooks/10_measurement_audit.ipynb) · [Methods and GEO lane mapping](docs/measurement-audit.md)
+
+Run all on a fresh CPU runtime with the Drive from 05. The optional GEO source check is on by default and caches about 301 MB. The notebook verifies the 09 aggregate results, compares fixed gene panels and aggregation methods, and measures sensitivity to omitting individual lanes and targets. Only the 112 training targets inform the gene rankings. The 36 primary holdout outcomes remain excluded. Read `review.txt` and `sensitivity.png` under `brain_reference/supervised/measurement_audit/<run>/`.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

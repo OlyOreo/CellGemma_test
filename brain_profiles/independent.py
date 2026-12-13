@@ -44,7 +44,14 @@ def cohorts(root):
     return state, {s.STUDY: validation, EXTERNAL: external}, genes
 
 
-def _load(study, plan, common, ref, coding, cache, state):
+def _load(study, plan, common, ref, coding, cache, state, *, training_ids=None):
+    # Notebook 10 also uses this reader for the train-only feature selection step.
+    training = set(plan.role) == {"train"}
+    if training_ids is not None and not training:
+        raise ValueError("Barcode audit requires primary training rows only")
+    if training and (study != s.STUDY
+                     or not plan.target.map(s.zs.partition).eq("development").all()):
+        raise ValueError("Barcode audit requires primary training rows only")
     counts, obs, symbols, checksum = s.n.public_study(study, cache)
     if checksum != state["studies"][study]["checksum"]:
         raise ValueError("Study checksum differs from 05")
@@ -67,8 +74,11 @@ def _load(study, plan, common, ref, coding, cache, state):
     groups = groups.loc[keep].reset_index(drop=True)
     rows = groups.groupby(["batch", "target"]).indices
     planned = plan.set_index(["batch", "target"]).treated.to_dict()
-    if {k: len(v) for k, v in rows.items()} != planned or min(planned.values()) < CELLS:
+    minimum = state["min_cells"] if training else CELLS
+    if {k: len(v) for k, v in rows.items()} != planned or min(planned.values()) < minimum:
         raise ValueError("Treated cell counts differ from 05 or are below the fixed budget")
+    if training_ids is not None:
+        training_ids.extend(obs.index[idx[keep]].astype(str))
     return x[keep][:, order].tocsr(), rows
 
 
