@@ -77,6 +77,14 @@ Read the frozen row's `gain_text` first, then check its gains over the training 
 
 Use a fresh CPU runtime with the same Drive as notebook 07. Leave `RUN_ID` blank for the latest completed run. Notebook 07B verifies the saved vectors, replays the individual validation errors and checks whether the original assignment beats shuffled assignments. It compares the frozen model with text ridge at equal prediction magnitude, random features and shuffled training descriptions. Read the paired gains, uncertainty and representation geometry alongside the simpler baselines. The aggregate report is `brain_reference/supervised/representation_checks/<run>/review.txt`.
 
+## Statistical calibration
+
+[Open notebook 08 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/08_statistical_calibration.ipynb) · [View notebook 08](notebooks/08_statistical_calibration.ipynb) · [Methods and interpretation](docs/calibration.md)
+
+Use a fresh CPU runtime with the same Drive as notebook 07 and run all. The default source is the 07 run reviewed in 07B. Notebook 08 fits three shrinkage weights using only the 112 training targets and their training controls. It saves those weights before comparing seven predictors on the 28 validation targets. The main comparison asks whether the calibrated frozen prediction beats a calibrated batch mean.
+
+Check the first contrast, the gain over no change and the target assignment results together. A zero target weight makes the model identical to the calibrated mean. The report is `brain_reference/supervised/calibration/<run>/review.txt`. No GPU, new CellGemma inference or holdout scoring is required.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

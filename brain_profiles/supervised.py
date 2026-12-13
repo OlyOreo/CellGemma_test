@@ -67,7 +67,7 @@ class Inputs:
     descriptions: dict
 
 
-def aggregate(plan, counts, obs, symbols, ref, coding, *, observe=None):
+def aggregate(plan, counts, obs, symbols, ref, coding, *, observe=None, training_controls=None):
     """Filter by label before QC. Never aggregate a held-out treatment row."""
     train, valid = [sorted(plan.loc[plan.role == role, "target"].unique().tolist())
                     for role in ("train", "validation")]
@@ -107,6 +107,8 @@ def aggregate(plan, counts, obs, symbols, ref, coding, *, observe=None):
         if observe is not None:
             observe(b, "CONTROL", x[ctrl])
         a, v = np.array_split(rng.permutation(ctrl), 2)
+        if training_controls is not None:
+            training_controls(b, x[a])
         sizes.append(dict(batch=b, all_controls=len(ctrl), train_controls=len(a),
                           validation_controls=len(v), reused_in_split=len(np.intersect1d(a, v))))
         full = pooled(ctrl)
@@ -129,7 +131,7 @@ def aggregate(plan, counts, obs, symbols, ref, coding, *, observe=None):
                   pd.DataFrame(sizes), {t: ref.descriptions[t] for t in active})
 
 
-def load_inputs(root, state, plan, *, observe=None):
+def load_inputs(root, state, plan, *, observe=None, training_controls=None):
     cache = Path(root) / "supervised" / "cache"
     coding, hgnc = n.coding_genes(cache)
     if hgnc != state["hgnc_sha256"]:
@@ -138,7 +140,8 @@ def load_inputs(root, state, plan, *, observe=None):
     x, obs, symbols, checksum = n.public_study(STUDY, cache)
     if checksum != state["studies"][STUDY]["checksum"]:
         raise ValueError("Study checksum differs from audit")
-    return aggregate(plan, x, obs, symbols, ref, coding, observe=observe)
+    return aggregate(plan, x, obs, symbols, ref, coding, observe=observe,
+                     training_controls=training_controls)
 
 
 def text_features(train, valid, descriptions):
