@@ -121,6 +121,12 @@ Check the public UCSC TF Perturb-seq metadata for donor, day, cell type and cont
 
 Run on CPU. The notebook can fetch UCSC files directly into the runtime. Section 1 needs only metadata. Section 2 needs the expression matrix and matching axes. A completed design check alone says nothing about agreement.
 
+## Sensitivity to cell counts, annotation and capture batch
+
+[Open Notebook 15 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/15_donor_sensitivity.ipynb) · [Continue in the existing Notebook 14 session](docs/donor-sensitivity.md#continue-in-notebook-14)
+
+Reuse the UCSC cache on CPU. Check metadata agreement, equalize cell counts and compare results across quality adjustments and capture batches. [Methods and limitations](docs/donor-sensitivity.md)
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

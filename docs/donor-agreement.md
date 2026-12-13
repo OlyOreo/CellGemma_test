@@ -1,6 +1,6 @@
 # 14 · Do measured expression profiles agree across donors?
 
-[Notebook 14](../notebooks/14_donor_agreement.ipynb) extends the [metadata audit](donor-audit.md) of [Ding et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999477/). The design was checked locally using the actual 137,317-row UCSC metadata. The expression workflow was tested on synthetic matrices. The public expression results are pending.
+[Notebook 14](../notebooks/14_donor_agreement.ipynb) extends the [metadata audit](donor-audit.md) of [Ding et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC12999477/). The design was checked locally using the actual 137,317-row UCSC metadata. [Notebook 15](donor-sensitivity.md) replays the expression scores and checks sensitivity to group size, annotation and capture batch.
 
 ## Running without a laptop download
 
