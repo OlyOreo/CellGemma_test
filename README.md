@@ -115,6 +115,12 @@ Use CPU with the cached GSE152988 file and the original Notebook 10 panel. Compa
 
 Check the public UCSC TF Perturb-seq metadata for donor, day, cell type and control coverage. The day-7 screen includes four individuals. Only two are present at day 0. This CPU notebook requires no expression matrix or model weights.
 
+## Cross-donor expression agreement
+
+[Open Notebook 14 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/14_donor_agreement.ipynb) · [Design, download recovery and limitations](docs/donor-agreement.md)
+
+Run on CPU. The notebook can fetch UCSC files directly into the runtime. Section 1 needs only metadata. Section 2 needs the expression matrix and matching axes. A completed design check alone says nothing about agreement.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
