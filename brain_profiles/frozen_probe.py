@@ -97,7 +97,7 @@ def cached_chunk(path, key, count):
                 raise ValueError("Content hash mismatch")
             return x, lengths, item["device"].item(), item["architecture"].item()
     except (OSError, ValueError, KeyError, TypeError, EOFError, zipfile.BadZipFile):
-        print("Recomputing invalid cache chunk", path.name, flush=True)
+        print("Invalid cache chunk", path.name, flush=True)
         return None
 
 

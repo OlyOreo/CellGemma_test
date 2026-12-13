@@ -71,6 +71,12 @@ Use a fresh BF16 GPU runtime, preferably an A100, and the Drive with the locked 
 
 Read the frozen row's `gain_text` first, then check its gains over the training mean and no change. Section 5 tests target matching. The compact report is `brain_reference/supervised/frozen_probe/<run>/review.txt`. Completed extraction batches are cached separately for resuming after a disconnect.
 
+## Representation checks
+
+[Open notebook 07B in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/07b_representation_checks.ipynb) · [View notebook 07B](notebooks/07b_representation_checks.ipynb) · [Methods and interpretation](docs/representation-checks.md)
+
+Use a fresh CPU runtime with the same Drive as notebook 07. Leave `RUN_ID` blank for the latest completed run. Notebook 07B verifies the saved vectors, replays the individual validation errors and checks whether the original assignment beats shuffled assignments. It compares the frozen model with text ridge at equal prediction magnitude, random features and shuffled training descriptions. Read the paired gains, uncertainty and representation geometry alongside the simpler baselines. The aggregate report is `brain_reference/supervised/representation_checks/<run>/review.txt`.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
