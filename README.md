@@ -109,6 +109,12 @@ Run all on CPU with the Drive from 05 and 10. Leave both file fields blank for t
 
 Use CPU with the cached GSE152988 file and the original Notebook 10 panel. Compare lane agreement before and after filtering and check the effect of removing the same number of cells at random within each group. No model weights or new holdout scores are needed.
 
+## Donor coverage in primary cortical cultures
+
+[Open Notebook 13 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/13_donor_audit.ipynb) · [Coverage tables and methods](docs/donor-audit.md)
+
+Check the public UCSC TF Perturb-seq metadata for donor, day, cell type and control coverage. The day-7 screen includes four individuals. Only two are present at day 0. This CPU notebook requires no expression matrix or model weights.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
