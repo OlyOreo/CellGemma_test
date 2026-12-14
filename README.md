@@ -133,6 +133,12 @@ Reuse the UCSC cache on CPU. Check metadata agreement, equalize cell counts and 
 
 Compare simple baselines with a regularized condition mean in day-7 inhibitory neurons. The CPU run uses the UCSC cache, four donor folds and a second analysis excluding shared capture batches.
 
+## Withholding both a donor and a condition
+
+[Open Notebook 17 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/17_unseen_condition.ipynb) · [Protocol and limitations](docs/unseen-condition.md)
+
+Evaluate whether pinned CellGemma graph descriptions improve predictions when no training donor contributes the test condition. This CPU benchmark includes a separate test excluding the held-out capture batch.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
