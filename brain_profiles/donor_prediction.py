@@ -35,7 +35,7 @@ def contrasts(x, cells, blocks, labels, mask):
     return np.asarray(out), pd.DataFrame(counts)
 
 
-def prepare(root, fetch=False):
+def prepare(root, fetch=False, *, with_controls=False):
     folder = Path(root) / "cache" / "ucsc_tf_screen"
     if not fetch and not (folder / "meta.tsv").is_file():
         raise FileNotFoundError("Missing UCSC metadata. Check the cache or enable fetch.")
@@ -62,6 +62,11 @@ def prepare(root, fetch=False):
         raise ValueError("Unexpected number of condition or NT cells")
     info.update(sha256=hashes, masked_symbols=masked, scored_genes=int(mask.sum()),
                 source=da.URL, conditions=len(labels), donors=4, annotation="IN", day="D7")
+    if with_controls:
+        groups = selected.loc[order].groupby(["donor", "batch", "condition"]).indices
+        controls = np.stack([np.asarray(x[groups[d, b, da.CONTROL]].mean(axis=0)).ravel()[mask]
+                             for d, b in blocks])
+        return y, coverage, info, controls
     return y, coverage, info
 
 

@@ -139,6 +139,12 @@ Compare simple baselines with a regularized condition mean in day-7 inhibitory n
 
 Evaluate whether pinned CellGemma graph descriptions improve predictions when no training donor contributes the test condition. This CPU benchmark includes a separate test excluding the held-out capture batch.
 
+## Frozen representations and decoder comparisons
+
+[Run both phases in Notebook 18](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/18_frozen_representations.ipynb) · [Replay Notebook 19](notebooks/19_decoder_benchmark.ipynb) · [Design and input options](docs/frozen-decoder.md)
+
+Compare frozen CellGemma features with the crossed donor and condition baselines. Evaluate decoder calibration separately from the quality of the predicted ordering. Choose raw for the public study download or aggregate for the verified input archive. Full mode uses a BF16 GPU. First-block mode runs a smaller CPU experiment.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
