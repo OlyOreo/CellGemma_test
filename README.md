@@ -127,6 +127,12 @@ Run on CPU. The notebook can fetch UCSC files directly into the runtime. Section
 
 Reuse the UCSC cache on CPU. Check metadata agreement, equalize cell counts and compare results across quality adjustments and capture batches. [Methods and limitations](docs/donor-sensitivity.md)
 
+## Known-condition prediction across held-out donors
+
+[Open Notebook 16 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/16_donor_prediction.ipynb) · [Design and benchmark results](docs/donor-prediction.md)
+
+Compare simple baselines with a regularized condition mean in day-7 inhibitory neurons. The CPU run uses the UCSC cache, four donor folds and a second analysis excluding shared capture batches.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
