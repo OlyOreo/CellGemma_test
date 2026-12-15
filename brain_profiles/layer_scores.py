@@ -121,3 +121,39 @@ def run(data, archive, dest):
         table.to_csv(dest/(k+".csv"), index=False)
     (dest/"source.json").write_text(json.dumps(meta, indent=2), encoding="utf8")
     return tables
+
+
+def order_scores(data, path, original):
+    """Descriptive order sensitivity. Repeated orders are not independent observations."""
+    from . import order_check as oc
+    with np.load(path, allow_pickle=False) as cache:
+        meta = json.loads(cache["metadata"].item())
+        matrices = cache["grams"]
+        sizes = cache["lengths"]
+    if (meta["signature"] != oc.signature(data) or meta["revision"] != la.REV
+            or matrices.shape != (oc.DRAWS+1, 22, 22) or sizes.shape != matrices.shape[:2]
+            or not np.isfinite(matrices).all() or not np.allclose(matrices, matrices.transpose(0, 2, 1))
+            or not np.allclose(np.diagonal(matrices, axis1=1, axis2=2), 1.)):
+        raise ValueError("Incomplete or mismatched order audit")
+    np.testing.assert_allclose(matrices[0], original, rtol=0., atol=1e-5)
+    gram = np.concatenate([matrices, matrices[1:].mean(axis=0, keepdims=True)])
+    weights = np.stack([u.transfer_weights(k) for k in gram])
+    graph = u.transfer_weights(u.describe(data.labels, data.docs))
+    rows = []
+    for strict in (False, True):
+        zero, blind, errors = [], [], []
+        for _, _, train, truth in dp.folds(data.y, data.coverage, strict):
+            stats = terms(train, truth, graph)
+            errors.append(losses(weights, stats))
+            zero.append(stats[4])
+            blind.append(stats[3])
+        for i, mse in enumerate(np.mean(errors, axis=0)):
+            rmse = np.sqrt(mse.mean())
+            ref = np.sqrt(np.mean(zero))
+            rows.append(dict(analysis="exclude_batch" if strict else "donor",
+                             order=("original" if i == 0 else "ensemble" if i == len(matrices) else str(i)),
+                             rmse=rmse, gain_zero=ref-rmse, pct_zero=100*(ref-rmse)/ref,
+                             gain_mean=np.sqrt(np.mean(blind))-rmse,
+                             conditions_better=int((mse < np.mean(zero, axis=0)).sum()),
+                             length_mismatches=int((sizes[i] != sizes[0]).sum()) if i < len(sizes) else 0))
+    return pd.DataFrame(rows)
