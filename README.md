@@ -145,6 +145,12 @@ Evaluate whether pinned CellGemma graph descriptions improve predictions when no
 
 Compare frozen CellGemma features with the crossed donor and condition baselines. Evaluate decoder calibration separately from the quality of the predicted ordering. Choose raw for the public study download or aggregate for the verified input archive. Full mode uses a BF16 GPU. First-block mode runs a smaller CPU experiment.
 
+## Frozen layer and order audit
+
+[Open Notebook 20 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/20_layer_audit.ipynb) · [Inputs, methods and limitations](docs/layer-audit.md)
+
+Replay the layer and order comparisons on CPU from cached similarities. The optional GPU run regenerates those matrices for the two reviewed development cohorts.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

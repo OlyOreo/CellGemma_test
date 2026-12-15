@@ -98,14 +98,28 @@ def validation_profiles(root):
     from scipy import sparse
     review, names = cohort(root)
     cache = Path(root)/"cache"/"qc12_local"
-    with np.load(cache/"metadata.npz", allow_pickle=False) as data:
-        batch, labels = data["batch"].astype(str), data["target"].astype(str)
-        symbols = pd.Index(data["genes"].astype(str)).str.upper()
-        excluded = data["excluded"].astype(str)
+    hashes = {"metadata.npz": "2f3c462f0473691df688b5e3ce63f56aa5839042b3c73db0414e0a9341a2c457",
+              "validation.npz": "168c7c12a11b713be370ed8ff6c75de4d461751dbf2ff0385774389e049bf55a"}
+    if all((cache/k).is_file() and s.digest(cache/k) == v for k, v in hashes.items()):
+        with np.load(cache/"metadata.npz", allow_pickle=False) as data:
+            batch, labels = data["batch"].astype(str), data["target"].astype(str)
+            symbols = pd.Index(data["genes"].astype(str)).str.upper()
+            excluded = data["excluded"].astype(str)
+        x = sparse.load_npz(cache/"validation.npz").astype(np.float64)
+    else:
+        from . import qc_sensitivity as qc
+        import anndata as ad
+        source = Path(root)/"cache"/s.n.STUDIES[s.STUDY]
+        if s.digest(source) != qc.STUDY_SHA:
+            raise ValueError("Expected the reviewed Notebook 12 H5AD")
+        obj = ad.read_h5ad(source)
+        x, meta, genes, excluded = qc.prepare(obj.X, obj.obs.perturbation, obj.obs.batch, obj.var_names)
+        batch, labels = meta.batch.to_numpy(), meta.target.to_numpy()
+        symbols = pd.Index(genes)
+        x = sparse.csr_matrix(x, dtype=np.float64)
     if set(names) != set(labels) or len(labels) != 4667 or len(excluded) != 184:
         raise ValueError("Unexpected validation cache")
     mask = ~symbols.duplicated(keep=False) & ~symbols.isin(excluded) & (symbols != "")
-    x = sparse.load_npz(cache/"validation.npz").astype(np.float64)
     if x.shape != (len(labels), len(symbols)) or x.min() < 0:
         raise ValueError("Unexpected counts")
     total = np.asarray(x.sum(axis=1)).ravel()
