@@ -151,6 +151,12 @@ Compare frozen CellGemma features with the crossed donor and condition baselines
 
 Replay the layer and order comparisons on CPU from cached similarities. The optional GPU run regenerates those matrices for the two reviewed development cohorts.
 
+## Supervised readout on CPU
+
+[Notebook 21](notebooks/21_readout_geometry.ipynb) · [Notebook 22](notebooks/22_nested_readout.ipynb) · [Replay and methods](docs/nested-readout.md)
+
+Use the archived Notebook 20 matrices to measure repeatability and test normalization. Fit constrained layer and ridge weights inside nested splits. Compare predictions on unseen conditions with a separate check of repeat measurements. Both notebooks run independently on CPU.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
