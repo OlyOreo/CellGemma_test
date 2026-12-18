@@ -157,6 +157,12 @@ Replay the layer and order comparisons on CPU from cached similarities. The opti
 
 Use the archived Notebook 20 matrices to measure repeatability and test normalization. Fit constrained layer and ridge weights inside nested splits. Compare predictions on unseen conditions with a separate check of repeat measurements. Both notebooks run independently on CPU.
 
+## Hosted QLoRA pilot
+
+[Open Notebook 23 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/23_qlora_pilot.ipynb) · [Review the code](notebooks/23_qlora_pilot.ipynb) · [Safety, design and interpretation](docs/qlora-pilot.md)
+
+Use a fresh Google-hosted A100 with no Drive mount or account secrets. Run all and select the original day-7 aggregate NPZ. This exploratory representation test compares small adapters with a frozen 4-bit baseline. Only a summary ZIP downloads automatically.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
