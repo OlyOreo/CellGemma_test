@@ -175,6 +175,12 @@ Use a fresh Google-hosted A100 and the same day-7 aggregate as Notebook 23. Comp
 
 Audit the step-64 adapter results by fold. Reuse the day-7 aggregate and frozen description kernel to study donor rotations, individual condition omissions and agreement across captures. This analysis runs offline and does not score outer test predictions.
 
+## Donor rotations on a hosted A100
+
+[Open Notebook 26 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/26_donor_rotation.ipynb) · [Source](notebooks/26_donor_rotation.ipynb) · [Design and report guide](docs/donor-rotation.md)
+
+Use a fresh Google-hosted A100 with Drive disconnected. Choose **Run all** and upload the original `day7_aggregate_inputs.npz` from Notebook 18. The 96 fits rotate the validation donor within each development split, record errors per condition and compare the step-64 adapter against frozen and shifted controls. Section 7 downloads the report. No outer test predictions or weights are exported.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

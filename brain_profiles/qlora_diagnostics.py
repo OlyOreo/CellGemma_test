@@ -129,7 +129,8 @@ def movement(down, up, initial_down):
                 up_norm=float(up.norm().item()))
 
 
-def measure(model, adapter, train_cache, val_cache, fit, original, target, scale, initial):
+def measure(model, adapter, train_cache, val_cache, fit, original, target, scale, initial,
+            record_conditions=False):
     import torch
     model.eval()
     with torch.no_grad():
@@ -139,8 +140,10 @@ def measure(model, adapter, train_cache, val_cache, fit, original, target, scale
         # labels have been shifted. This isolates the effect of training.
         pred = scale*(ridge(z, val) @ original.mean(dim=0))
         diff = (pred-target).double()
-        se = diff.square().mean(dim=1).sum().item()
-        zero = target.double().square().mean(dim=1).sum().item()
+        errors = diff.square().mean(dim=1)
+        baseline = target.double().square().mean(dim=1)
+        se = errors.sum().item()
+        zero = baseline.sum().item()
         base = train_cache["base"]
         stats = movement(adapter.down.weight, adapter.up.weight, initial)
         stats.update(train_ratio=math.sqrt(objective(z, fit, scale).item()),
@@ -149,14 +152,19 @@ def measure(model, adapter, train_cache, val_cache, fit, original, target, scale
                      changed_fraction=float((z != base).float().mean().item()))
         if not all(math.isfinite(v) for v in stats.values()):
             raise ValueError("Invalid curve measurement")
+        if record_conditions:
+            stats.update(condition_mse=errors.tolist(), zero_mse=baseline.tolist())
         return stats
 
 
 def fit_curve(model, adapter, seq, pad, train_cache, val_cache, original, target,
-              split, seed, shifted):
+              split, seed, shifted, record_conditions=False):
     """Use a fixed horizon to observe training. Validation never stops an arm."""
     require_hosted()
     import torch
+    if record_conditions and (tuple(train_cache["ids"]) != split.train
+                              or tuple(val_cache["ids"]) != split.validation):
+        raise ValueError("Cache order differs from the split")
     torch.manual_seed(seed+100*split.fold)
     model.eval()
     adapter.reset()
@@ -185,7 +193,8 @@ def fit_curve(model, adapter, seq, pad, train_cache, val_cache, original, target
             opt.step()
             del loss
         if step in STEPS_24:
-            stats = measure(model, adapter, train_cache, val_cache, fit, original, target, scale, initial)
+            stats = measure(model, adapter, train_cache, val_cache, fit, original, target, scale,
+                            initial, record_conditions=record_conditions)
             if step == 0 and (stats["delta_weight"] != 0 or stats["embedding_drift"] > 1e-6):
                 raise RuntimeError("Adapter reset failed")
             if step == 1 and stats["delta_weight"] == 0:
