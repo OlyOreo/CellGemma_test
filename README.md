@@ -169,6 +169,12 @@ Use a fresh Google-hosted A100 with no Drive mount or account secrets. Run all a
 
 Use a fresh Google-hosted A100 and the same day-7 aggregate as Notebook 23. Compare NF4 and BF16 through 64 updates. The notebook records weight changes, representation changes and validation performance without scoring the outer test folds. It requires no prior Colab session or mounted Drive.
 
+## Validation sensitivity on CPU
+
+[Notebook 25](notebooks/25_validation_sensitivity.ipynb) · [Inputs, methods and limitations](docs/validation-sensitivity.md)
+
+Audit the step-64 adapter results by fold. Reuse the day-7 aggregate and frozen description kernel to study donor rotations, individual condition omissions and agreement across captures. This analysis runs offline and does not score outer test predictions.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
