@@ -163,6 +163,12 @@ Use the archived Notebook 20 matrices to measure repeatability and test normaliz
 
 Use a fresh Google-hosted A100 with no Drive mount or account secrets. Run all and select the original day-7 aggregate NPZ. This exploratory representation test compares small adapters with a frozen 4-bit baseline. Only a summary ZIP downloads automatically.
 
+## Hosted adapter learning curves
+
+[Open Notebook 24 in Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/24_qlora_diagnostics.ipynb) · [Review the code](notebooks/24_qlora_diagnostics.ipynb) · [Design and interpretation](docs/qlora-diagnostics.md)
+
+Use a fresh Google-hosted A100 and the same day-7 aggregate as Notebook 23. Compare NF4 and BF16 through 64 updates. The notebook records weight changes, representation changes and validation performance without scoring the outer test folds. It requires no prior Colab session or mounted Drive.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
