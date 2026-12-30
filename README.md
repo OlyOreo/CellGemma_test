@@ -187,6 +187,12 @@ Use a fresh Google-hosted A100 with Drive disconnected. Choose **Run all** and u
 
 Run locally with the Notebook 26 report, original day-7 aggregate, frozen layer archive and UCSC metadata. The audit verifies all saved comparisons, examines agreement between captures and compares the step-64 adapters with graph regression and frozen baselines on the same validation pairs. It keeps the outer evaluation sealed.
 
+## Alternative fitting objectives and donor coverage on CPU
+
+[Notebook 28](notebooks/28_objective_audit.ipynb) · [Results and methods](docs/objective-audit.md)
+
+Compare four fitting losses and a one-coefficient sensitivity analysis on the existing development pairs. Audit a separate lineage screen for donor overlap, per-capture controls and clone reuse. The audit reads only metadata from the new cohort. No GPU or model download is required.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
