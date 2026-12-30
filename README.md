@@ -199,6 +199,12 @@ Compare four fitting losses and a one-coefficient sensitivity analysis on the ex
 
 Compare three measured target responses between four original donors and five new donors. Each target matched its own label most strongly in all five donors. The notebook checks clone weighting, all six label assignments, individual donor omissions and a sixth donor under the cell-count rule. Model prediction remains a separate test.
 
+## Cross-donor prediction on CPU and hosted Colab
+
+[Notebook 30](notebooks/30_lineage_prediction.ipynb) · [Notebook 30b on Colab](https://colab.research.google.com/github/OlyOreo/CellGemma_test/blob/stage1-brain-profiles/notebooks/30b_qlora_transfer.ipynb) · [Results and methods](docs/lineage-prediction.md)
+
+Fit on 19 original conditions and compare predictions for three targets in five new donors. Notebook 30 scores graph regression, cached frozen representations and optional adapter readouts. Notebook 30b exports the fixed 24-fit NF4 comparison from a hosted L4 or A100. Keep the earlier outer evaluation separate.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
