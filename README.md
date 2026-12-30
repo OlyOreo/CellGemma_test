@@ -181,6 +181,12 @@ Audit the step-64 adapter results by fold. Reuse the day-7 aggregate and frozen 
 
 Use a fresh Google-hosted A100 with Drive disconnected. Choose **Run all** and upload the original `day7_aggregate_inputs.npz` from Notebook 18. The 96 fits rotate the validation donor within each development split, record errors per condition and compare the step-64 adapter against frozen and shifted controls. Section 7 downloads the report. No outer test predictions or weights are exported.
 
+## Donor generalization audit on CPU
+
+[Notebook 27](notebooks/27_generalization_audit.ipynb) · [Replay guide](docs/generalization-audit.md)
+
+Run locally with the Notebook 26 report, original day-7 aggregate, frozen layer archive and UCSC metadata. The audit verifies all saved comparisons, examines agreement between captures and compares the step-64 adapters with graph regression and frozen baselines on the same validation pairs. It keeps the outer evaluation sealed.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
