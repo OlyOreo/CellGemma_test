@@ -193,6 +193,12 @@ Run locally with the Notebook 26 report, original day-7 aggregate, frozen layer 
 
 Compare four fitting losses and a one-coefficient sensitivity analysis on the existing development pairs. Audit a separate lineage screen for donor overlap, per-capture controls and clone reuse. The audit reads only metadata from the new cohort. No GPU or model download is required.
 
+## Day-7 lineage replication on CPU
+
+[Notebook 29](notebooks/29_lineage_replication.ipynb) · [Replication results and methods](docs/lineage-replication.md)
+
+Compare three measured target responses between four original donors and five new donors. Each target matched its own label most strongly in all five donors. The notebook checks clone weighting, all six label assignments, individual donor omissions and a sixth donor under the cell-count rule. Model prediction remains a separate test.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.

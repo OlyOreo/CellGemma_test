@@ -47,11 +47,12 @@ def verify(path, spec):
     return sha.hexdigest()
 
 
-def fetch(folder, name, attempts=3):
+def fetch(folder, name, attempts=3, *, source=None):
     """Keep interrupted transfers. Never append a full response or an unrelated range."""
     path = Path(folder) / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    spec = FILES[name]
+    base, specs = (BASE, FILES) if source is None else source
+    spec = specs[name]
     size = spec[0]
     temp = path.with_name(name+".part")
     if path.is_file():
@@ -65,7 +66,7 @@ def fetch(folder, name, attempts=3):
         if start:
             headers["Range"] = f"bytes={start}-"
         try:
-            with requests.get(BASE+name, stream=True, timeout=(20, 120), headers=headers) as r:
+            with requests.get(base+name, stream=True, timeout=(20, 120), headers=headers) as r:
                 if r.status_code in (429, 503):
                     raise RuntimeError(f"UCSC rate limit or outage. Keep {temp.name} and retry later.")
                 r.raise_for_status()
