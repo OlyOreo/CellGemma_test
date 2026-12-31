@@ -205,6 +205,12 @@ Compare three measured target responses between four original donors and five ne
 
 Fit on 19 original conditions and compare predictions for three targets in five new donors. Notebook 30 scores graph regression, cached frozen representations and optional adapter readouts. Notebook 30b exports the fixed 24-fit NF4 comparison from a hosted L4 or A100. Keep the earlier outer evaluation separate.
 
+## Adapter capacity, expression decoding and the CPU experiment runner
+
+[Notebooks 31–35 and results](docs/adapter-capacity.md) · [Hosted L4 comparison](notebooks/32_adapter_capacity.ipynb) · [Ubuntu 24.04 runner](docs/ubuntu-research.md)
+
+A four-block adapter lowered development RMSE in every fold. First-choice matching did not improve. The CPU notebooks assess frozen representations, a low-rank expression decoder, graph residual correction and readiness for independent validation. A separate NumPy runner explores 48 fixed CPU configurations with optional Codex experiment selection.
+
 ## Try the Stage 1 selector
 
 1. Run all cells with the default **demo** on CPU. It generates simulated cells and 42 overlapping profiles. No medical or patient observations are in this demo.
