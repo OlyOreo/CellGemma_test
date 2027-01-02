@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-12",
+  "scope": "Published human host observational RNA measurements in Balamuthia mandrillaris disease and organoid models",
+  "records": [
+    {
+      "id": "tongkrajang2024-organoids",
+      "citation": "Tongkrajang et al. 2024",
+      "article": "https://doi.org/10.1371/journal.pntd.0012274",
+      "host": "Homo sapiens",
+      "material": "iPSC-derived cerebral organoid",
+      "assay": "bulk RNA-seq",
+      "case_samples": 3,
+      "control_samples": 3,
+      "ipsc_lines": 1,
+      "paired_design_confirmed": false,
+      "controls": "Same-study control organoids",
+      "access": "Public supplementary tables",
+      "resources": [
+        {
+          "table": "S1",
+          "url": "https://doi.org/10.1371/journal.pntd.0012274.s009",
+          "description": "Differential statistics and six sample columns. Inspected two matching text exports."
+        },
+        {
+          "table": "S2",
+          "url": "https://doi.org/10.1371/journal.pntd.0012274.s010",
+          "description": "Top 100 highly expressed features from the same experiment. Workbook inspected."
+        }
+      ],
+      "source_values": "Fractional expression in S1. Exact normalization unconfirmed.",
+      "n_feature_ids": 62700,
+      "n_all_zero": 22986,
+      "columns": [
+        {
+          "sample_label": "Control 2",
+          "group": "control",
+          "n_features": 62700,
+          "n_positive": 25115,
+          "n_fractional": 25115,
+          "largest_feature_percent": 3.08
+        },
+        {
+          "sample_label": "Control 3",
+          "group": "control",
+          "n_features": 62700,
+          "n_positive": 28116,
+          "n_fractional": 28116,
+          "largest_feature_percent": 1.03
+        },
+        {
+          "sample_label": "Control 7",
+          "group": "control",
+          "n_features": 62700,
+          "n_positive": 29371,
+          "n_fractional": 29371,
+          "largest_feature_percent": 22.69
+        },
+        {
+          "sample_label": "Coculture 2",
+          "group": "coculture",
+          "n_features": 62700,
+          "n_positive": 23646,
+          "n_fractional": 23646,
+          "largest_feature_percent": 1.61
+        },
+        {
+          "sample_label": "Coculture 3",
+          "group": "coculture",
+          "n_features": 62700,
+          "n_positive": 23374,
+          "n_fractional": 23374,
+          "largest_feature_percent": 1.64
+        },
+        {
+          "sample_label": "Coculture 7",
+          "group": "coculture",
+          "n_features": 62700,
+          "n_positive": 19945,
+          "n_fractional": 19945,
+          "largest_feature_percent": 37.79
+        }
+      ],
+      "cell_resolved": false,
+      "brain_lesion": false,
+      "limitation": "One iPSC line. No individual-cell assignments. Sample suffixes alone cannot establish pairing."
+    },
+    {
+      "id": "zhang2025-csf-bulk",
+      "material": "Cerebrospinal fluid",
+      "assay": "bulk RNA-seq",
+      "case_samples": 7,
+      "case_participants": 5,
+      "controls": "One pathogen-negative clinical epilepsy comparator",
+      "cell_resolved": false,
+      "limitation": "Three time points from a single participant and one specimen each from four others. Mixed cell composition and treatment history.",
+      "citation": "Zhang et al. 2025",
+      "article": "https://doi.org/10.3389/fimmu.2025.1677014",
+      "host": "Homo sapiens",
+      "cohort": "Zhang2025",
+      "brain_lesion": false,
+      "access": "Article and supplemental material public. Underlying data available on reasonable request per article.",
+      "resources": [
+        {
+          "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2025.1677014/full#supplementary-material",
+          "description": "Publisher lists a supplementary workbook. Contents not independently checked."
+        }
+      ]
+    },
+    {
+      "id": "zhang2025-csf-single-cell",
+      "material": "Cerebrospinal fluid",
+      "assay": "scRNA-seq",
+      "case_samples": 1,
+      "case_participants": 1,
+      "controls": "Published idiopathic intracranial hypertension and relapsing multiple sclerosis comparison samples",
+      "cell_resolved": true,
+      "case_cells": null,
+      "total_cells_including_comparators": 24840,
+      "limitation": "P1-CSF3 is also part of the bulk CSF cohort. Later sample following immunomodulatory treatment. No direct brain parenchyma measurement.",
+      "citation": "Zhang et al. 2025",
+      "article": "https://doi.org/10.3389/fimmu.2025.1677014",
+      "host": "Homo sapiens",
+      "cohort": "Zhang2025",
+      "brain_lesion": false,
+      "access": "Article and supplemental material public. Underlying data available on reasonable request per article.",
+      "resources": [
+        {
+          "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2025.1677014/full#supplementary-material",
+          "description": "Publisher lists a supplementary workbook. Contents not independently checked."
+        }
+      ]
+    },
+    {
+      "id": "zhang2025-blood-bulk",
+      "material": "Peripheral blood",
+      "assay": "bulk RNA-seq",
+      "case_samples": 3,
+      "case_participants": 1,
+      "controls": "Reported against NC. Matched healthy blood comparator unverified.",
+      "cell_resolved": false,
+      "limitation": "Longitudinal measurements of the same participant as the single-cell CSF sample. Peripheral compartment.",
+      "citation": "Zhang et al. 2025",
+      "article": "https://doi.org/10.3389/fimmu.2025.1677014",
+      "host": "Homo sapiens",
+      "cohort": "Zhang2025",
+      "brain_lesion": false,
+      "access": "Article and supplemental material public. Underlying data available on reasonable request per article.",
+      "resources": [
+        {
+          "url": "https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2025.1677014/full#supplementary-material",
+          "description": "Publisher lists a supplementary workbook. Contents not independently checked."
+        }
+      ]
+    }
+  ]
+}
